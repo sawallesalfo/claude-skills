@@ -13,6 +13,11 @@
       "name": "generate-eval-dataset",
       "source": "./plugins/generate-eval-dataset",
       "description": "Generate grounded evaluation datasets, trap questions and scored reports for RAG chatbots and tool-calling agents"
+    },
+    {
+      "name": "local-qa-stack",
+      "source": "./plugins/local-qa-stack",
+      "description": "Run a whole application locally with docker compose, real services and fakes for login, mail and storage, to test it end to end before deploying"
     }
   ]
 }

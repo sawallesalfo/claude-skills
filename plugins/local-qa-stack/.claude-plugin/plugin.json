@@ -1,0 +1,5 @@
+{
+  "name": "local-qa-stack",
+  "version": "1.0.0",
+  "description": "Run a whole application locally with docker compose, real services and fakes for login, mail and storage, to test it end to end before deploying"
+}
