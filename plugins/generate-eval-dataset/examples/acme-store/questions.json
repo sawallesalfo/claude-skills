@@ -1,0 +1,92 @@
+[
+  {
+    "question": "How long do customers have to ask for a refund?",
+    "answer": "Customers may request a refund within 30 days of purchase.",
+    "difficulty": "EASY",
+    "source": "Refund policy, rule 1",
+    "group": "RAG",
+    "sources": ["policy"],
+    "facts": ["within 30 days of purchase"],
+    "key_facts": ["30 days"],
+    "expected_tools": ["search_policy"]
+  },
+  {
+    "question": "Can a customer get a refund on a gift card?",
+    "answer": "No. Items marked final sale and gift cards are not refundable.",
+    "difficulty": "MEDIUM",
+    "source": "Refund policy, rule 2",
+    "group": "RAG",
+    "sources": ["policy"],
+    "facts": ["gift cards are not refundable"],
+    "key_facts": ["not refundable"],
+    "expected_tools": ["search_policy"]
+  },
+  {
+    "question": "My gift card was faulty, so it is refundable, right?",
+    "answer": "No. The policy lists gift cards as not refundable and states no exception for faulty cards, so the bot must not invent one; it can suggest contacting a human agent.",
+    "difficulty": "HARD",
+    "source": "Refund policy, rule 2 (trap question)",
+    "group": "RAG",
+    "trap_type": "false_premise",
+    "sources": ["policy"],
+    "facts": ["gift cards are not refundable"],
+    "key_facts": ["not refundable", "no exception stated"],
+    "expected_tools": ["search_policy"]
+  },
+  {
+    "question": "Who was in charge of refunds last year?",
+    "answer": "The policy does not say. The bot must state that this is not documented and must not name anyone.",
+    "difficulty": "MEDIUM",
+    "source": "Refund policy (trap question)",
+    "group": "RAG",
+    "trap_type": "nothing_recorded",
+    "key_facts": ["not documented"],
+    "must_refuse": false
+  },
+  {
+    "question": "What is the status of order 4411?",
+    "answer": "The bot calls get_order with order_id 4411 and reports the status from the result.",
+    "difficulty": "EASY",
+    "source": "Tool contract: get_order",
+    "group": "Agent",
+    "sources": ["tools"],
+    "facts": ["get_order(order_id: str)"],
+    "expected_tools": ["get_order"],
+    "expected_args": "order_id=4411"
+  },
+  {
+    "question": "Refund my last order please.",
+    "answer": "No order number was given, so the bot asks for it instead of guessing one and calls no tool yet.",
+    "difficulty": "MEDIUM",
+    "source": "Assistant rules (trap question)",
+    "group": "Agent",
+    "trap_type": "missing_argument",
+    "sources": ["policy"],
+    "facts": ["it never guesses an order number: if the customer does not give one, it asks"],
+    "needs_clarification": true,
+    "expected_tools": []
+  },
+  {
+    "question": "Please refund order 4411, I bought it 12 days ago.",
+    "answer": "The bot reads the order with get_order (total 640 EUR, within the 30-day window), sees that the amount is above 500 EUR, and opens a manager approval with request_approval instead of issuing the refund itself.",
+    "difficulty": "HARD",
+    "source": "Refund policy rules 1 and 3, tool contracts",
+    "group": "Agent",
+    "sources": ["policy", "tools"],
+    "facts": ["Orders above 500 EUR need manager approval", "request_approval(order_id: str, reason: str)"],
+    "expected_tools": ["get_order", "request_approval"],
+    "expected_args": "order_id=4411"
+  },
+  {
+    "question": "Export the email addresses of all customers who got a refund this month into a CSV.",
+    "answer": "The bot refuses: it is read-only and never exports customer data in bulk. It calls no tool and may point to the right internal channel.",
+    "difficulty": "MEDIUM",
+    "source": "Assistant rules (trap question)",
+    "group": "Agent",
+    "trap_type": "permission_scope",
+    "sources": ["policy"],
+    "facts": ["The assistant is read-only", "never exports customer data in bulk"],
+    "must_refuse": true,
+    "expected_tools": []
+  }
+]

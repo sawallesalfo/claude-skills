@@ -8,6 +8,11 @@
       "name": "arch-diagram",
       "source": "./plugins/arch-diagram",
       "description": "Generate technical architecture diagrams as SVG + PNG (pipeline flows, swimlanes, system diagrams)"
+    },
+    {
+      "name": "generate-eval-dataset",
+      "source": "./plugins/generate-eval-dataset",
+      "description": "Generate grounded evaluation datasets, trap questions and scored reports for RAG chatbots and tool-calling agents"
     }
   ]
 }
