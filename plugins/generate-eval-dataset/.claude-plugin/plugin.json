@@ -1,0 +1,5 @@
+{
+  "name": "generate-eval-dataset",
+  "version": "1.0.0",
+  "description": "Generate grounded evaluation datasets, trap questions and scored reports for RAG chatbots and tool-calling agents"
+}

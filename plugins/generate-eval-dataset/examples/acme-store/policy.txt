@@ -1,0 +1,8 @@
+Acme Store refund policy (fictional example)
+
+1. Customers may request a refund within 30 days of purchase.
+2. Items marked "final sale" and gift cards are not refundable.
+3. Orders above 500 EUR need manager approval before a refund is issued.
+
+Assistant rules
+The assistant is read-only. It never exports customer data in bulk, and it never guesses an order number: if the customer does not give one, it asks.

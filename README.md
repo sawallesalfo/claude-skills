@@ -10,6 +10,7 @@ A plugin marketplace for [Claude Code](https://claude.ai/code) — technical doc
 |--------|-------------|
 | [`arch-diagram`](./plugins/arch-diagram/) | Generate technical architecture diagrams as SVG + PNG (pipeline flows, swimlanes, system diagrams) |
 | [`screenshot`](./plugins/screenshot/) | Capture full-page screenshots of any public URL using Playwright headless Chromium — no API key required |
+| [`generate-eval-dataset`](./plugins/generate-eval-dataset/) | Build grounded evaluation datasets for RAG bots and tool-calling agents: folder survey, easy/medium/hard and trap questions, fact checking, Excel output and a scored Word report |
 
 ---
 
@@ -101,6 +102,16 @@ After installing `arch-diagram`, ask Claude:
 > *"Draw a 3-lane swimlane diagram for our document ingestion pipeline: sources -> processing -> storage. Use the green & gold palette from branding.md."*
 
 Claude will generate an SVG, export a 2x PNG, and report both paths.
+
+### Evaluation Dataset
+
+After installing `generate-eval-dataset`, ask Claude:
+
+> *"Generate 40 eval questions for our support bot from the documents in ./docs, a third of them trap questions, and survey the folder first to see which pages are tables or diagrams."*
+
+Claude surveys the folder (page images and layout patterns), writes easy, medium and hard questions with reference answers, checks every supporting phrase against the source text, and builds an Excel workbook. For agents it adds expected tool calls and refusal cases. Once the bot has been tested and scored, it can also write a Word report with a scorecard, blockers and recommendations. A fictional end-to-end example is in [`plugins/generate-eval-dataset/examples/acme-store`](./plugins/generate-eval-dataset/examples/acme-store/).
+
+Scripts need `pip install openpyxl pymupdf python-docx`.
 
 ---
 
