@@ -11,6 +11,7 @@ A plugin marketplace for [Claude Code](https://claude.ai/code) — technical doc
 | [`arch-diagram`](./plugins/arch-diagram/) | Generate technical architecture diagrams as SVG + PNG (pipeline flows, swimlanes, system diagrams) |
 | [`screenshot`](./plugins/screenshot/) | Capture full-page screenshots of any public URL using Playwright headless Chromium — no API key required |
 | [`generate-eval-dataset`](./plugins/generate-eval-dataset/) | Build grounded evaluation datasets for RAG bots and tool-calling agents: folder survey, easy/medium/hard and trap questions, fact checking, Excel output and a scored Word report |
+| [`reviewer`](./plugins/reviewer/) | Strict reviews of pull requests, merge requests and papers on GitHub, Azure DevOps or GitLab: one line per remark, no praise, a statistician's checks, and before and after images when a picture is shorter than the sentence |
 
 ---
 

@@ -1,0 +1,5 @@
+{
+  "name": "reviewer",
+  "version": "1.0.0",
+  "description": "Strict one-line reviews of pull requests and papers on GitHub, Azure DevOps or GitLab, with statistical checks and before and after images"
+}

@@ -13,6 +13,11 @@
       "name": "generate-eval-dataset",
       "source": "./plugins/generate-eval-dataset",
       "description": "Generate grounded evaluation datasets, trap questions and scored reports for RAG chatbots and tool-calling agents"
+    },
+    {
+      "name": "reviewer",
+      "source": "./plugins/reviewer",
+      "description": "Strict one-line reviews of pull requests and papers on GitHub, Azure DevOps or GitLab, with statistical checks and before and after images"
     }
   ]
 }
